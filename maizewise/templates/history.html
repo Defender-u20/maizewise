@@ -1,0 +1,18 @@
+{# Lists the saved fields #}
+{% extends 'base.html' %}
+{% block title %}My history | MaizeWise{% endblock %}
+{% block main %}
+<h1>My history</h1>
+{# The search box. What the user types is sent to web.py as q. #}
+<form class="search" role="search"><input name="q" value="{{ q }}" aria-label="Search by field name" placeholder="Search by field name"><button class="btn plain">Search</button></form>
+{# One box for each saved field. Clicking it opens the saved result. #}
+{% for x in rows %}
+<a class="card link row" href="{{ url_for('saved', profile_id=x.id) }}">
+  <span><h2>{{ x.field_name or 'Unnamed field' }}</h2><p>{{ summary(x.growth_stage, x.soil_texture, x.ph) }}</p><b>{{ x.recommendation.category or 'No recommendation: not enough information' }}</b></span>
+  <time>{{ x.created.strftime('%d %b %Y') }}</time>
+</a>
+{# "else" runs when the list is empty #}
+{% else %}
+<p class="card">{{ 'No saved field has that name.' if q else 'Nothing saved yet. Get a recommendation, then choose “Save to history”.' }}</p>
+{% endfor %}
+{% endblock %}

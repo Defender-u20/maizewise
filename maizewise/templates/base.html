@@ -1,0 +1,35 @@
+{# The frame that every page shares: the menu, the logo and the line at the bottom. #}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{# Makes the page fit a phone screen #}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{# Each page puts its own title here #}
+<title>{% block title %}MaizeWise{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{# Lets people who use a keyboard jump past the menu #}
+<a class="skip" href="#main">Skip to content</a>
+<header class="side">
+  {# The logo and the name. Clicking it goes home. #}
+  <a class="brand" href="{{ url_for('home') }}">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M10 21c-1-7 4-11 12-11 0 8-4 13-11 12m-2 2c2-5 5-7 8-9"/></svg>
+    <span><b>MaizeWise</b><small>Traceable guidance</small></span>
+  </a>
+  {# The menu. The loop makes one link for each page in the list. #}
+  <nav aria-label="Main">
+  {% for end, name in [('home','Home'),('profile','New field profile'),('history','My history'),('knowledge','Knowledge base'),('symptoms','Leaf symptoms'),('about','About and limits')] %}
+    {# aria-current marks the page we are on, so it shows in green #}
+    <a href="{{ url_for(end) }}" {% if request.endpoint == end or (end == 'history' and request.endpoint == 'saved') or (end == 'profile' and request.endpoint == 'recommendation') %}aria-current="page"{% endif %}>{{ name }}{% if end == 'history' and history_count %}<em>{{ history_count }}</em>{% endif %}</a>
+  {% endfor %}
+  </nav>
+</header>
+<main id="main">
+{# Each page puts its own content here #}
+{% block main %}{% endblock %}
+<footer>A decision aid, not a prescription. Confirm with a soil test or your extension officer.</footer>
+</main>
+</body>
+</html>

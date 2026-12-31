@@ -1,0 +1,31 @@
+{# The home page. "extends" means it uses the frame in base.html. #}
+{% extends 'base.html' %}
+{% block title %}Home | MaizeWise{% endblock %}
+{% block main %}
+{# The big box with the main button #}
+<section class="card hero">
+  <h1>Which fertiliser category suits your field?</h1>
+  <p>Enter the growth stage and what you know about the soil. MaizeWise shows a fertiliser category, why it was chosen and the sources behind it.</p>
+  <a class="btn" href="{{ url_for('profile') }}">New field profile</a>
+</section>
+{# Four boxes that open the other pages #}
+<div class="grid">
+  <a class="card link" href="{{ url_for('history') }}">
+    <h2>My history</h2>
+    {# Show the last saved field if there is one #}
+    <p>{% if latest %}Last saved: {{ latest.field_name or 'Unnamed field' }}, {{ latest.created.strftime('%d %b %Y') }}{% else %}Nothing saved yet.{% endif %}</p>
+  </a>
+  <a class="card link" href="{{ url_for('knowledge') }}">
+    <h2>Knowledge base</h2>
+    <p>See every rule and where it comes from.</p>
+  </a>
+  <a class="card link" href="{{ url_for('symptoms') }}">
+    <h2>Leaf symptom check</h2>
+    <p>Yellow or purple leaves? Match what you see.</p>
+  </a>
+  <a class="card link" href="{{ url_for('about') }}">
+    <h2>About and limits</h2>
+    <p>What this tool can and cannot do.</p>
+  </a>
+</div>
+{% endblock %}

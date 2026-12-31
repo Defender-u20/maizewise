@@ -1,0 +1,488 @@
+@prefix : <http://example.org/maizewise#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/maizewise#> .
+
+<http://example.org/maizewise> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/maizewise#applicableAtStage
+:applicableAtStage rdf:type owl:ObjectProperty ;
+                   rdfs:domain :FertiliserCategory ;
+                   rdfs:range :GrowthStage .
+
+
+###  http://example.org/maizewise#atStage
+:atStage rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :NutrientRequirement ;
+         rdfs:range :GrowthStage .
+
+
+###  http://example.org/maizewise#forCrop
+:forCrop rdf:type owl:ObjectProperty ;
+         rdfs:range :Crop .
+
+
+###  http://example.org/maizewise#forSoil
+:forSoil rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :SoilRule ;
+         rdfs:range :SoilCharacteristic .
+
+
+###  http://example.org/maizewise#indicatesShortageOf
+:indicatesShortageOf rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Symptom ;
+                     rdfs:range :Nutrient .
+
+
+###  http://example.org/maizewise#raisesPriorityOf
+:raisesPriorityOf rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :SoilRule ;
+                  rdfs:range :Nutrient .
+
+
+###  http://example.org/maizewise#requiresNutrient
+:requiresNutrient rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :NutrientRequirement ;
+                  rdfs:range :Nutrient .
+
+
+###  http://example.org/maizewise#suppliesNutrient
+:suppliesNutrient rdf:type owl:ObjectProperty ;
+                  rdfs:domain :FertiliserCategory ;
+                  rdfs:range :Nutrient .
+
+
+###  http://example.org/maizewise#supportedBy
+:supportedBy rdf:type owl:ObjectProperty ;
+             rdfs:range :Source .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/maizewise#belowPH
+:belowPH rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Caution ;
+         rdfs:range xsd:decimal .
+
+
+###  http://example.org/maizewise#citation
+:citation rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Source ;
+          rdfs:range xsd:string .
+
+
+###  http://example.org/maizewise#code
+:code rdf:type owl:DatatypeProperty ;
+      rdfs:range xsd:string .
+
+
+###  http://example.org/maizewise#leavesVisible
+:leavesVisible rdf:type owl:DatatypeProperty ;
+               rdfs:domain :GrowthStage ;
+               rdfs:range xsd:boolean .
+
+
+###  http://example.org/maizewise#location
+:location rdf:type owl:DatatypeProperty ;
+          rdfs:range xsd:string .
+
+
+###  http://example.org/maizewise#message
+:message rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Caution ;
+         rdfs:range xsd:string .
+
+
+###  http://example.org/maizewise#order
+:order rdf:type owl:DatatypeProperty ;
+       rdfs:range xsd:integer .
+
+
+###  http://example.org/maizewise#otherCauses
+:otherCauses rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Symptom ;
+             rdfs:range xsd:string .
+
+
+###  http://example.org/maizewise#url
+:url rdf:type owl:DatatypeProperty ;
+     rdfs:domain :Source ;
+     rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/maizewise#Caution
+:Caution rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#Crop
+:Crop rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#FertiliserCategory
+:FertiliserCategory rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#GrowthStage
+:GrowthStage rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#Nutrient
+:Nutrient rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#NutrientRequirement
+:NutrientRequirement rdf:type owl:Class ;
+                     rdfs:subClassOf :Rule .
+
+
+###  http://example.org/maizewise#Rule
+:Rule rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#SoilCharacteristic
+:SoilCharacteristic rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#SoilRule
+:SoilRule rdf:type owl:Class ;
+          rdfs:subClassOf :Rule .
+
+
+###  http://example.org/maizewise#Source
+:Source rdf:type owl:Class .
+
+
+###  http://example.org/maizewise#Symptom
+:Symptom rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/maizewise#ClaySoil
+:ClaySoil rdf:type owl:NamedIndividual ,
+                   :SoilCharacteristic ;
+          :code "clay" ;
+          :order 3 ;
+          rdfs:label "Clay" .
+
+
+###  http://example.org/maizewise#CompoundBasal
+:CompoundBasal rdf:type owl:NamedIndividual ,
+                        :FertiliserCategory ;
+               :applicableAtStage :Planting ;
+               :suppliesNutrient :Nitrogen ,
+                                 :Phosphorus ,
+                                 :Potassium ;
+               :supportedBy :FAO2006 ;
+               :code "compound_basal" ;
+               :location "Chapter 4, Table 9; Chapter 6, Table 16" ;
+               rdfs:comment "Supplies nitrogen, phosphorus and potassium together" ;
+               rdfs:label "Compound basal fertiliser" .
+
+
+###  http://example.org/maizewise#Dhliwayo1999
+:Dhliwayo1999 rdf:type owl:NamedIndividual ,
+                       :Source ;
+              :citation "Dhliwayo, D.K.C. et al. (1999) Liming in Zimbabwe. Soil Fert Net Research Results Working Paper 5. CIMMYT." ;
+              :url "https://soilhealth.ucdavis.edu/download_file/view/132/223" ;
+              rdfs:label "Dhliwayo et al. (1999)" .
+
+
+###  http://example.org/maizewise#DryEdges
+:DryEdges rdf:type owl:NamedIndividual ,
+                   :Symptom ;
+          :indicatesShortageOf :Potassium ;
+          :supportedBy :KSU2011 ;
+          :code "dry_edges" ;
+          :location "MF3028, potassium" ;
+          :order 3 ;
+          :otherCauses "A severe magnesium shortage can also kill leaf edges. Disease and weather damage can look similar" ;
+          rdfs:comment "Yellow, then dead, edges on the lowest leaves" ;
+          rdfs:label "Dry yellow or brown edges" .
+
+
+###  http://example.org/maizewise#FAO2006
+:FAO2006 rdf:type owl:NamedIndividual ,
+                  :Source ;
+         :citation "FAO (2006) Fertilizer use by crop in Zimbabwe. Rome: FAO." ;
+         :url "https://www.fao.org/4/a0395e/a0395e00.htm" ;
+         rdfs:label "FAO (2006)" .
+
+
+###  http://example.org/maizewise#KSU2011
+:KSU2011 rdf:type owl:NamedIndividual ,
+                  :Source ;
+         :citation "Ruiz Diaz, D.A., Martin, K.L. and Mengel, D.B. (2011) Diagnosing nutrient deficiencies in the field. Kansas State University, MF3028." ;
+         :url "https://bookstore.ksre.ksu.edu/pubs/MF3028.pdf" ;
+         rdfs:label "Ruiz Diaz, Martin and Mengel (2011)" .
+
+
+###  http://example.org/maizewise#LoamSoil
+:LoamSoil rdf:type owl:NamedIndividual ,
+                   :SoilCharacteristic ;
+          :code "loam" ;
+          :order 2 ;
+          rdfs:label "Loam" .
+
+
+###  http://example.org/maizewise#Maize
+:Maize rdf:type owl:NamedIndividual ,
+                :Crop ;
+       :code "maize" ;
+       rdfs:label "Maize" .
+
+
+###  http://example.org/maizewise#Maize_Planting_K
+:Maize_Planting_K rdf:type owl:NamedIndividual ,
+                           :NutrientRequirement ;
+                  :atStage :Planting ;
+                  :forCrop :Maize ;
+                  :requiresNutrient :Potassium ;
+                  :supportedBy :FAO2006 ;
+                  :location "Chapter 6, Table 16; Chapter 4, Table 9" .
+
+
+###  http://example.org/maizewise#Maize_Planting_N
+:Maize_Planting_N rdf:type owl:NamedIndividual ,
+                           :NutrientRequirement ;
+                  :atStage :Planting ;
+                  :forCrop :Maize ;
+                  :requiresNutrient :Nitrogen ;
+                  :supportedBy :FAO2006 ;
+                  :location "Chapter 6, Table 16; Chapter 4, Table 9" .
+
+
+###  http://example.org/maizewise#Maize_Planting_P
+:Maize_Planting_P rdf:type owl:NamedIndividual ,
+                           :NutrientRequirement ;
+                  :atStage :Planting ;
+                  :forCrop :Maize ;
+                  :requiresNutrient :Phosphorus ;
+                  :supportedBy :FAO2006 ;
+                  :location "Chapter 6, Table 16; Chapter 4, Table 9" .
+
+
+###  http://example.org/maizewise#Maize_Vegetative_N
+:Maize_Vegetative_N rdf:type owl:NamedIndividual ,
+                             :NutrientRequirement ;
+                    :atStage :Vegetative ;
+                    :forCrop :Maize ;
+                    :requiresNutrient :Nitrogen ;
+                    :supportedBy :FAO2006 ;
+                    :location "Chapter 6, Table 16" .
+
+
+###  http://example.org/maizewise#Nitrogen
+:Nitrogen rdf:type owl:NamedIndividual ,
+                   :Nutrient ;
+          :code "N" ;
+          :order 1 ;
+          rdfs:label "nitrogen" .
+
+
+###  http://example.org/maizewise#NitrogenTopDressing
+:NitrogenTopDressing rdf:type owl:NamedIndividual ,
+                              :FertiliserCategory ;
+                     :applicableAtStage :Vegetative ;
+                     :suppliesNutrient :Nitrogen ;
+                     :supportedBy :FAO2006 ;
+                     :code "nitrogen_top" ;
+                     :location "Chapter 6, Table 16" ;
+                     rdfs:comment "Supplies nitrogen after the crop is established." ;
+                     rdfs:label "Nitrogen top dressing" .
+
+
+###  http://example.org/maizewise#Phosphorus
+:Phosphorus rdf:type owl:NamedIndividual ,
+                     :Nutrient ;
+            :code "P" ;
+            :order 2 ;
+            rdfs:label "phosphorus" .
+
+
+###  http://example.org/maizewise#PhosphorusFertiliser
+:PhosphorusFertiliser rdf:type owl:NamedIndividual ,
+                               :FertiliserCategory ;
+                      :applicableAtStage :Planting ;
+                      :suppliesNutrient :Phosphorus ;
+                      :supportedBy :FAO2006 ;
+                      :code "phosphorus" ;
+                      :location "Chapter 4, straight phosphate fertilisers" ;
+                      rdfs:comment "Supplies phosphorus only." ;
+                      rdfs:label "Phosphorus fertiliser" .
+
+
+###  http://example.org/maizewise#Planting
+:Planting rdf:type owl:NamedIndividual ,
+                   :GrowthStage ;
+          :code "planting" ;
+          :leavesVisible "false"^^xsd:boolean ;
+          :order 1 ;
+          rdfs:comment "At Sowing" ;
+          rdfs:label "Planting" .
+
+
+###  http://example.org/maizewise#Potassium
+:Potassium rdf:type owl:NamedIndividual ,
+                    :Nutrient ;
+           :code "K" ;
+           :order 3 ;
+           rdfs:label "potassium" .
+
+
+###  http://example.org/maizewise#PotassiumFertiliser
+:PotassiumFertiliser rdf:type owl:NamedIndividual ,
+                              :FertiliserCategory ;
+                     :applicableAtStage :Planting ;
+                     :suppliesNutrient :Potassium ;
+                     :supportedBy :FAO2006 ;
+                     :code "potassium" ;
+                     :location "Chapter 4, potash fertilisers" ;
+                     rdfs:comment "Supplies potassium only." ;
+                     rdfs:label "Potassium fertiliser" .
+
+
+###  http://example.org/maizewise#PurpleLeaves
+:PurpleLeaves rdf:type owl:NamedIndividual ,
+                       :Symptom ;
+              :indicatesShortageOf :Phosphorus ;
+              :supportedBy :KSU2011 ;
+              :code "purple" ;
+              :location "MF3028, phosphorus" ;
+              :order 2 ;
+              :otherCauses "Disease and weather damage can look similar, and the colour often fades as the crop grows" ;
+              rdfs:comment "Reddish-purple tips and edges on older leaves, usually on young, slow-growing plants." ;
+              rdfs:label "Purple or reddish leaves" .
+
+
+###  http://example.org/maizewise#SandySoil
+:SandySoil rdf:type owl:NamedIndividual ,
+                    :SoilCharacteristic ;
+           :code "sandy" ;
+           :order 1 ;
+           rdfs:label "Sandy" .
+
+
+###  http://example.org/maizewise#Sandy_K
+:Sandy_K rdf:type owl:NamedIndividual ,
+                  :SoilRule ;
+         :forSoil :SandySoil ;
+         :raisesPriorityOf :Potassium ;
+         :supportedBy :FAO2006 ;
+         :location "Chapter 2, Soil quality and fertility (granite sands in communal lands)" .
+
+
+###  http://example.org/maizewise#Sandy_N
+:Sandy_N rdf:type owl:NamedIndividual ,
+                  :SoilRule ;
+         :forSoil :SandySoil ;
+         :raisesPriorityOf :Nitrogen ;
+         :supportedBy :FAO2006 ,
+                      :Soropa2019 ;
+         :location "FAO: Chapter 2, Soil quality and fertility" .
+
+
+###  http://example.org/maizewise#Sandy_P
+:Sandy_P rdf:type owl:NamedIndividual ,
+                  :SoilRule ;
+         :forSoil :SandySoil ;
+         :raisesPriorityOf :Phosphorus ;
+         :supportedBy :FAO2006 ,
+                      :Soropa2019 ;
+         :location "FAO: Chapter 2, Soil quality and fertility" .
+
+
+###  http://example.org/maizewise#Soropa2019
+:Soropa2019 rdf:type owl:NamedIndividual ,
+                     :Source ;
+            :citation "Soropa, G., Nyamangara, J. and Nyakatawa, E.Z. (2019) Nutrient status of sandy soils in smallholder areas of Zimbabwe and the need to develop site-specific fertiliser recommendations for sustainable crop intensification. South African Journal of Plant and Soil, 36(2), pp. 149-151." ;
+            :url "https://doi.org/10.1080/02571862.2018.1517901" ;
+            rdfs:label "Soropa, Nyamangara and Nyakatawa (2019)" .
+
+
+###  http://example.org/maizewise#Tasselling
+:Tasselling rdf:type owl:NamedIndividual ,
+                     :GrowthStage ;
+            :code "tasselling" ;
+            :leavesVisible "true"^^xsd:boolean ;
+            :order 3 ;
+            rdfs:comment "Flowering" ;
+            rdfs:label "Tasselling" .
+
+
+###  http://example.org/maizewise#Vegetative
+:Vegetative rdf:type owl:NamedIndividual ,
+                     :GrowthStage ;
+            :code "vegetative" ;
+            :leavesVisible "true"^^xsd:boolean ;
+            :order 2 ;
+            rdfs:comment "Leafy growth" ;
+            rdfs:label "Vegetative" .
+
+
+###  http://example.org/maizewise#YellowV
+:YellowV rdf:type owl:NamedIndividual ,
+                  :Symptom ;
+         :indicatesShortageOf :Nitrogen ;
+         :supportedBy :KSU2011 ;
+         :code "yellow_v" ;
+         :location "MF3028, nitrogen" ;
+         :order 1 ;
+         :otherCauses "Disease and weather damage can look similar." ;
+         rdfs:comment "Yellowing starts at the leaf tip and moves down the middle in a V, on the oldest leaves first." ;
+         rdfs:label "Yellow V from the leaf tip" .
+
+
+###  http://example.org/maizewise#pH_warning
+:pH_warning rdf:type owl:NamedIndividual ,
+                     :Caution ;
+            :supportedBy :Dhliwayo1999 ;
+            :belowPH 5.0 ;
+            :location "Table 2; pH measured in calcium chloride" ;
+            :message "This soil is acidic. Ask your extension officer whether lime is needed" ;
+            rdfs:label "Acidic soil" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Caution
+                :Crop
+                :FertiliserCategory
+                :GrowthStage
+                :Nutrient
+                :Rule
+                :SoilCharacteristic
+                :Source
+                :Symptom
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers rdf:nil
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

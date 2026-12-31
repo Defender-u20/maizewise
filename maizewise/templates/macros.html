@@ -1,0 +1,22 @@
+{# Small pieces of a page that are used more than once. A macro is like a function. #}
+
+{# Keeps the user's answers in hidden boxes, so the Save and Edit buttons can send them again #}
+{% macro hidden(p, ph_text, token) %}
+<input type="hidden" name="token" value="{{ token }}">
+{% for k, v in [('name', p.name), ('stage', p.stage), ('soil', p.soil), ('ph', ph_text), ('symptom', p.symptom)] %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+{% for s in p.shortages %}<input type="hidden" name="shortage" value="{{ s }}">{% endfor %}
+{% if p.none_known %}<input type="hidden" name="none_known" value="1">{% endif %}
+{% endmacro %}
+
+{# Writes the sources of a rule as links, then the chapter or table #}
+{% macro source(rule) %}<small class="src">Source: {% for s in rule.sources %}{{ ', ' if not loop.first }}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}{% if rule.location %} · {{ rule.location }}{% endif %}</small>{% endmacro %}
+
+{# Draws a maize leaf. The code of the symptom decides which colours are added. #}
+{% macro leaf(code) %}
+<svg class="leaf" viewBox="0 0 200 56" role="img" aria-label="Drawing of a maize leaf with this symptom">
+<path d="M4 28C50 2 130 4 196 28 130 52 50 54 4 28Z" fill="#3f8f4f"/>
+{% if code == 'yellow_v' %}<path d="M196 28C170 18 140 12 112 9L48 28l64 19c28-3 58-9 84-19Z" fill="#e8c93c"/>
+{% elif code == 'purple' %}<path d="M196 28C130 4 50 2 4 28c40-14 100-14 140-6l-30 6 30 6C104 42 44 42 4 28 50 54 130 52 196 28Z" fill="#8a3f76"/>
+{% elif code == 'dry_edges' %}<path d="M4 28C50 2 130 4 196 28 130 52 50 54 4 28Zm14 0c40 17 110 16 150 0-40-16-110-17-150 0Z" fill="#b9803a" fill-rule="evenodd"/>{% endif %}
+<path d="M4 28H194" stroke="#dcebc9" stroke-width="2.5"/></svg>
+{% endmacro %}

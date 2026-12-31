@@ -1,0 +1,11 @@
+no,stage,soil,ph,none_known,shortage,symptom,reason
+21,,sandy,5.4,yes,,,Growth stage is missing
+22,vegetative,,5.4,yes,,,Soil texture is missing
+23,planting,loam,15,yes,,,outside the possible range
+24,vegetative,clay,-2,,N,,outside the possible range
+25,planting,sandy,5.0,yes,P,,also a shortage
+26,vegetative,loam,,yes,N,,also a shortage
+27,planting,clay,5.5,yes,,purple,no leaves at this stage
+28,harvest,loam,5.6,yes,,,growth stage is not in the knowledge base
+29,vegetative,gravel,,yes,,,soil texture is not in the knowledge base
+30,,,15,yes,,,Growth stage is missing|Soil texture is missing|outside the possible range

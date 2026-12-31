@@ -1,0 +1,22 @@
+{# Helps the user match what they see on the leaves #}
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block title %}Leaf symptom check | MaizeWise{% endblock %}
+{% block main %}
+<h1>Leaf symptom check</h1>
+<p class="sub">Look at the older, lower leaves first. Choose what looks most like your maize.</p>
+<div class="grid">
+{# One box for each symptom: a drawing, what it can mean, and a button that opens the form with it chosen #}
+{% for s in symptoms %}
+<section class="card">{{ m.leaf(s.code) }}<h2>{{ s.label }}</h2>
+<p>{{ s.about }}</p>
+<p>May mean a shortage of <b>{{ s.nutrient_label }}</b>. {{ s.other }}</p>{{ m.source(s) }}
+<a class="btn plain" href="{{ url_for('profile', symptom=s.code) }}">Use this symptom<span class="vh">: {{ s.label }}</span></a></section>
+{% endfor %}
+{# For users who are not sure #}
+<section class="card"><h2>None of these, or not sure</h2>
+<p>Drought, waterlogging, cold, pests and diseases can cause similar signs.</p>
+<a class="btn plain" href="{{ url_for('profile') }}">Continue without a symptom</a></section>
+</div>
+<p>Treat a symptom as a clue, not a diagnosis. The drawings are simplified.</p>
+{% endblock %}

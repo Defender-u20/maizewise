@@ -1,0 +1,48 @@
+{# Shows every rule in the ontology with its source, so anyone can check the advice #}
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block title %}Knowledge base | MaizeWise{% endblock %}
+{% block main %}
+<h1>Knowledge base</h1>
+<p class="sub">These rules are read from the ontology file. Every rule names its source.</p>
+{# Links that jump down the page #}
+<nav class="jump" aria-label="On this page"><a href="#stages">Stages</a><a href="#soils">Soil rules</a><a href="#leaves">Leaf symptoms</a><a href="#cautions">Cautions</a><a href="#sources">Sources</a></nav>
+
+{# What maize needs at each stage, and which fertilisers can be used then #}
+<h2 id="stages">Growth stages</h2>
+{% for s in stages %}
+<section class="card"><h3>{{ s.label }}</h3>
+{% if s.rules %}
+<ul>{% for r in s.rules %}<li>Maize needs {{ r.label }}. {{ m.source(r) }}</li>{% endfor %}</ul>
+<p>Categories for this stage:</p>
+<ul>{% for c in s.categories %}<li>{{ c.label }}. {{ c.about }} {{ m.source(c) }}</li>{% endfor %}</ul>
+{% else %}
+<p>No published rule has been added for this stage, so no recommendation is given.</p>
+{% endif %}
+</section>
+{% endfor %}
+
+{# What each soil is often low in #}
+<h2 id="soils">Soil rules</h2>
+{% for s in soils %}
+<section class="card"><h3>{{ s.label }}</h3>
+{% if s.rules %}
+<ul>{% for r in s.rules %}<li>Often low in {{ r.label }}. {{ m.source(r) }}</li>{% endfor %}</ul>
+{% else %}
+<p>No published rule has been added for this soil.</p>
+{% endif %}
+</section>
+{% endfor %}
+
+{# What each leaf symptom can mean #}
+<h2 id="leaves">Leaf symptoms</h2>
+<section class="card"><ul>{% for s in symptoms %}<li>{{ s.label }}: may mean a shortage of {{ s.nutrient_label }}. {{ m.source(s) }}</li>{% endfor %}</ul></section>
+
+{# The warnings. '%.1f' shows one number after the point, such as 5.0 #}
+<h2 id="cautions">Cautions</h2>
+<section class="card"><ul>{% for c in cautions %}<li>Soil pH below {{ '%.1f'|format(c.limit|float) }}: {{ c.message }} {{ m.source(c) }}</li>{% endfor %}</ul></section>
+
+{# The full references #}
+<h2 id="sources">Sources</h2>
+<section class="card"><ul>{% for s in sources %}<li><a href="{{ s.url }}">{{ s.citation }}</a></li>{% endfor %}</ul></section>
+{% endblock %}

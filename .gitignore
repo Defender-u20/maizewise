@@ -1,0 +1,7 @@
+# The database password. This must never be shared.
+database_url.txt
+# Big or temporary files that can be made again
+.venv/
+__pycache__/
+.pytest_cache/
+data/maizewise.db

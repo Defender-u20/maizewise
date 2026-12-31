@@ -1,0 +1,50 @@
+{# The form where the user describes the field #}
+{% extends 'base.html' %}
+{% block title %}New field profile | MaizeWise{% endblock %}
+{% block main %}
+<h1>New field profile</h1>
+{# The answers are sent to the /recommendation address #}
+<form class="card form" method="post" action="{{ url_for('recommendation') }}">
+{# The secret token that web.py checks #}
+<input type="hidden" name="token" value="{{ token }}">
+
+{# Field name and crop. The crop is always maize, so it cannot be changed. #}
+<div class="two">
+  <label class="field">Field name <i>(optional)</i><input name="name" maxlength="60" value="{{ p.name }}"></label>
+  <div class="field">Crop<output>Maize</output></div>
+</div>
+
+{# Growth stage. The loop makes one choice for each stage in the ontology. #}
+<fieldset><legend>Growth stage</legend>
+<div class="choices wide">
+{% for s in stages %}<label><input type="radio" name="stage" value="{{ s.code }}" {{ 'checked' if p.stage == s.code }}><span><b>{{ s.label }}</b><small>{{ s.hint }}</small></span></label>{% endfor %}
+</div></fieldset>
+
+{# Soil texture, also from the ontology, plus "Not sure" #}
+<fieldset><legend>Soil texture</legend>
+<div class="choices">
+{% for s in soils %}<label><input type="radio" name="soil" value="{{ s.code }}" {{ 'checked' if p.soil == s.code }}><span>{{ s.label }}</span></label>{% endfor %}
+<label><input type="radio" name="soil" value="" {{ 'checked' if not p.soil and request.method == 'POST' }}><span>Not sure</span></label>
+</div></fieldset>
+
+<div class="two">
+  {# Soil pH. It can be left empty. #}
+  <label class="field">Soil pH <i>(leave empty if not known)</i><input name="ph" inputmode="decimal" autocomplete="off" value="{{ ph_text }}" placeholder="for example 5.4"><small>Use the calcium chloride (CaCl2) value from your soil test.</small></label>
+  {# Known shortages. These are checkboxes, so the user can choose more than one. #}
+  <fieldset><legend>Known nutrient shortages</legend>
+  <div class="choices">
+  {% for n in nutrients %}<label><input type="checkbox" name="shortage" value="{{ n.code }}" {{ 'checked' if n.code in p.shortages }}><span>{{ n.label|capitalize }}</span></label>{% endfor %}
+  <label><input type="checkbox" name="none_known" value="1" {{ 'checked' if p.none_known }}><span>None known</span></label>
+  </div></fieldset>
+</div>
+
+{# Leaf symptom, as a list to choose from #}
+<label class="field">Leaf symptom <i>(optional)</i>
+<select name="symptom"><option value="">None seen</option>
+{% for s in symptoms %}<option value="{{ s.code }}" {{ 'selected' if p.symptom == s.code }}>{{ s.label }}</option>{% endfor %}
+</select>
+<small><a href="{{ url_for('symptoms') }}">See pictures of the symptoms</a></small></label>
+
+<button class="btn">Get recommendation</button>
+</form>
+{% endblock %}

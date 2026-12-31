@@ -1,0 +1,8 @@
+{# One page for all errors. web.py sends the title and the text. #}
+{% extends 'base.html' %}
+{% block title %}{{ title }} | MaizeWise{% endblock %}
+{% block main %}
+<h1>{{ title }}</h1>
+<p class="card">{{ text }}</p>
+<a class="btn" href="{{ url_for('home') }}">Back to home</a>
+{% endblock %}

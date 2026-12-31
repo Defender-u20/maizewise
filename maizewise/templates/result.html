@@ -1,0 +1,54 @@
+{# Shows the result. The same page is used for a new result and for a saved one. #}
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{# good is true if the system could make a recommendation #}
+{% set good = r.status == 'recommended' %}
+{% block title %}{{ 'Recommendation' if good else 'Not enough information' }} | MaizeWise{% endblock %}
+{% block main %}
+<h1>{{ 'Recommendation' if good else 'Not enough information' }}</h1>
+
+{# One line that repeats what the user entered #}
+<p class="sub">{{ p.name or 'Unnamed field' }} · {{ summary(p.stage, p.soil, p.ph) }}{% if p.shortages %} · Short of {% for s in p.shortages %}{{ ', ' if not loop.first }}{{ labels.nutrient.get(s, s) }}{% endfor %}{% endif %}{% if p.symptom %} · {{ labels.symptom.get(p.symptom, p.symptom) }}{% endif %}</p>
+
+{# Only for a saved result: when it was saved #}
+{% if saved %}<p class="ok" role="status">{{ 'Saved to history.' if request.args.get('new') else 'Saved result' }} {{ saved.created.strftime('%d %b %Y, %H:%M') }}</p>{% endif %}
+
+{# The answer in a green box, or the problems in a yellow box #}
+{% if good %}
+<section class="answer"><small>Recommended fertiliser category</small><strong>{{ r.category }}</strong><p>{{ r.about }}</p><p>Main nutrient{{ 's' if r.targets|length > 1 }} targeted: {{ r.targets|join(', ') }}</p></section>
+{% else %}
+<section class="warn"><h2>MaizeWise will not guess</h2><ul>{% for x in r.problems %}<li>{{ x }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+{# The reasons, each with its source #}
+{% if r.facts %}
+<section class="card"><h2>{{ 'Why this recommendation' if good else 'What is known so far' }}</h2><ol class="facts">
+{% for f in r.facts %}<li>{{ f.text }}{% if f.sources %}{{ m.source(f) }}{% else %}<small class="src">{{ f.location }}</small>{% endif %}</li>{% endfor %}
+</ol></section>
+{% endif %}
+
+{# Extra notes, such as a shortage the rules do not use at this stage #}
+{% if r.notes %}
+<section class="card"><h2>Please note</h2><ul>{% for n in r.notes %}<li>{{ n }}</li>{% endfor %}</ul></section>
+{% endif %}
+
+{# Warnings if there is a recommendation, or advice on what to do if there is none #}
+{% if good %}
+<section class="card"><h2>Limits and cautions</h2><ul>{% for c in r.cautions %}<li>{{ c.text }}{{ m.source(c) }}</li>{% endfor %}
+<li>No amount is given. The right amount needs a soil test and local advice.</li></ul></section>
+{% else %}
+<section class="card"><h2>What you can do</h2><ul><li>Check the answers in your field profile and try again.</li><li>Ask your extension officer for help, or get a soil test.</li></ul></section>
+{% endif %}
+
+{# The full references #}
+{% if sources %}
+<section class="card"><h2>Sources</h2><ul>{% for s in sources %}<li><a href="{{ s.url }}">{{ s.citation }}</a></li>{% endfor %}</ul></section>
+{% endif %}
+
+{# The buttons. Save shows only for a new result, and Delete only for a saved one. #}
+<div class="actions">
+{% if not saved %}<form method="post" action="{{ url_for('save') }}">{{ m.hidden(p, ph_text, token) }}<button class="btn">Save to history</button></form>{% endif %}
+<form method="post" action="{{ url_for('profile') }}">{{ m.hidden(p, ph_text, token) }}<button class="btn plain">{{ 'Use these answers again' if saved else 'Edit field profile' }}</button></form>
+{% if saved %}<form method="post" action="{{ url_for('delete', profile_id=saved.id) }}" onsubmit="return confirm('Delete this saved result?')"><input type="hidden" name="token" value="{{ token }}"><button class="btn plain danger">Delete</button></form>{% endif %}
+</div>
+{% endblock %}
